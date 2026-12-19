@@ -6,7 +6,37 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+const startReveals = () => document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+/* loader: count up through the build stages, wait for the page (max ~5s), then lift the sheet */
+const loader = document.getElementById('loader');
+if (!document.documentElement.classList.contains('is-loading')) { loader.remove(); startReveals(); }
+else {
+  const count = loader.querySelector('.loader__count'), stage = loader.querySelector('.loader__stage');
+  const stages = ['Surveying the plot', 'Setting out the grid', 'Raising the walls', 'Handing over the keys'];
+  const MIN = reduce ? 300 : 2700, MAX = 5000, t0 = performance.now();
+  let loaded = document.readyState === 'complete', shown = 0;
+  addEventListener('load', () => { loaded = true; });
+  (function tick(now) {
+    const t = now - t0;
+    // eases to 90% on time alone; the last 10% waits for the page to finish loading
+    const target = Math.min(t / MIN, 1) * (loaded || t > MAX ? 100 : 90);
+    shown += (target - shown) * .12;
+    const n = Math.round(shown);
+    count.textContent = String(n).padStart(3, '0');
+    stage.textContent = stages[Math.min(3, n / 25 | 0)];
+    loader.style.setProperty('--lp', shown / 100);
+    if (n < 100) return requestAnimationFrame(tick);
+    setTimeout(() => {
+      loader.classList.add('out');
+      startReveals();
+      loader.addEventListener('transitionend', () => {
+        loader.remove();
+        document.documentElement.classList.remove('is-loading');
+      }, { once: true });
+    }, reduce ? 0 : 250);
+  })(t0);
+}
 
 /* hero: the drawing becomes the building, on a 3D-tilting card */
 const card = document.getElementById('heroCard');

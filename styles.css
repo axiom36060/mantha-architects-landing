@@ -96,6 +96,41 @@ h1, h2, h3, .eyebrow, .caption, .lede { text-wrap: balance; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 .hero__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * 2); aspect-ratio: 1; border: 1px dashed rgba(212,162,76,.8); border-radius: 50%; transform: translate(-50%, -50%) translateZ(40px); pointer-events: none; }
 
+/* loader: a drawing sheet where the logo is set out, plotted, then inked; the sheet lifts away */
+.loader { display: none; }
+.is-loading body { overflow: hidden; }
+.is-loading .loader, .loader.out { display: block; }
+.loader {
+  position: fixed; inset: 0; z-index: 100; color: var(--ink);
+  background:
+    linear-gradient(rgba(29,36,51,.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(29,36,51,.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--paper);
+  border-bottom: 2px solid var(--gold);
+  transition: transform 1s cubic-bezier(.76, 0, .24, 1);
+}
+.loader.out { transform: translateY(calc(-100% - 4px)); }
+.loader__x, .loader__y { position: absolute; background: var(--gold); opacity: .55; }
+.loader__x { left: 0; right: 0; top: 50%; height: 1px; transform: scaleX(0); animation: setout .9s var(--ease) .1s forwards; }
+.loader__y { top: 0; bottom: 0; left: 50%; width: 1px; transform: scaleY(0); animation: setout .9s var(--ease) .25s forwards; }
+@keyframes setout { to { transform: none; } }
+.loader__corner { position: absolute; top: 24px; font: 500 10.5px/1.7 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); opacity: 0; animation: fadein .6s .2s forwards; }
+.loader__corner.tl { left: 24px; }
+.loader__corner.tr { right: 24px; text-align: right; }
+@keyframes fadein { to { opacity: 1; } }
+.loader__mark { position: absolute; left: 50%; top: 50%; width: min(340px, 64vw); transform: translate(-50%, -50%); background: var(--paper); padding: 22px 26px; }
+.loader__mark svg, .loader__mark img { display: block; width: 100%; height: auto; }
+.loader__mark img { position: absolute; inset: 22px 26px; width: calc(100% - 52px); opacity: 0; animation: fadein .7s 2.05s forwards; }
+.loader__mark path { fill: none; stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: plot .95s cubic-bezier(.6, 0, .3, 1) calc(.35s + var(--i) * 70ms) forwards, fadeout .6s 2.3s forwards; }
+.loader__mark .g { stroke: var(--gold); }
+.loader__mark .n { stroke: #1d2433; }
+@keyframes plot { to { stroke-dashoffset: 0; } }
+@keyframes fadeout { to { opacity: 0; } }
+.loader__block { position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; justify-content: space-between; align-items: end; font: 500 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.loader__count { font: 400 clamp(3rem, 8vw, 5.5rem)/.8 var(--serif); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.loader__count::after { content: "%"; font: 500 11px var(--mono); letter-spacing: .1em; color: var(--gold); margin-left: 6px; vertical-align: top; }
+.loader__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--lp, 0)); }
+
 /* about */
 .about { padding: 40px 0 100px; }
 .about__card { background: var(--paper); border-radius: 32px; padding: clamp(32px, 6vw, 72px); }
@@ -260,4 +295,5 @@ blockquote { margin: 40px 0 0; padding-left: 24px; border-left: 2px solid var(--
   *, *::before, *::after { transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
   .hero__stage { animation: none; }
+  .loader *, .loader { animation-duration: .01ms !important; animation-delay: 0s !important; }
 }

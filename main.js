@@ -39,7 +39,7 @@ else requestAnimationFrame(heroFrame);
 /* work cards: halftone print that develops into the photo on hover */
 function halftone(img) {
   const box = img.parentElement, c = document.createElement('canvas');
-  const w = box.clientWidth, h = box.clientHeight, dpr = Math.min(devicePixelRatio, 2), step = 7;
+  const w = box.clientWidth, h = box.clientHeight, dpr = Math.min(devicePixelRatio, 2), step = w < 500 ? 5 : 7;
   c.width = w * dpr; c.height = h * dpr;
   const cols = Math.ceil(w / step), rows = Math.ceil(h / step);
   const sm = document.createElement('canvas'); sm.width = cols; sm.height = rows;
@@ -62,10 +62,11 @@ function halftone(img) {
 if (!reduce) document.querySelectorAll('.card__img img').forEach(img => {
   img.complete && img.naturalWidth ? halftone(img) : img.addEventListener('load', () => halftone(img), { once: true });
 });
-// touch screens have no hover: develop the photo when the card reaches mid-screen
+// touch screens have no hover: develop the photo when the card reaches the middle of the screen
 if (!canHover) {
+  document.querySelector('.hint').textContent = 'Swipe through the projects.';
   const dev = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dev', e.isIntersecting)),
-    { rootMargin: '-35% 0px -35% 0px' });
+    { rootMargin: '-30% -25% -30% -25%' });
   document.querySelectorAll('.card').forEach(c => dev.observe(c));
 }
 

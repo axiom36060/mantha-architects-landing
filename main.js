@@ -145,3 +145,9 @@ const menu = document.getElementById('menu');
 document.querySelector('.nav .nav__menu').addEventListener('click', () => menu.showModal());
 menu.querySelector('.menu__close').addEventListener('click', () => menu.close());
 menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => menu.close()));
+// highlight the section you are currently in
+const links = [...menu.querySelectorAll('.menu__list a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => spy.observe(document.querySelector(a.hash)));

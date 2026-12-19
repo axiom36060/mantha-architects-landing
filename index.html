@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>document.documentElement.classList.add("is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading")},9000)</script>
 </head>
 <body>
@@ -34,8 +34,7 @@
 
 <header class="nav">
   <a class="nav__brand" href="#top" aria-label="Mantha Architects home">
-    <img src="img/icon.png" alt="" width="34" height="34">
-    <span>MANTHA<small>ARCHITECTS</small></span>
+    <img src="img/logo-h.png" alt="Mantha Architects" width="720" height="143">
   </a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#about">About</a>
@@ -43,8 +42,31 @@
     <a href="#work">Work</a>
     <a href="#founder">Founder</a>
   </nav>
-  <a class="btn btn--dark" href="#enquire">Start a project</a>
+  <div class="nav__end">
+    <a class="btn btn--dark nav__cta" href="#enquire">Start a project</a>
+    <button class="nav__menu" type="button" aria-haspopup="dialog" aria-controls="menu"><span class="burger" aria-hidden="true"></span>Menu</button>
+  </div>
 </header>
+
+<dialog class="menu" id="menu" aria-label="Site menu">
+  <div class="menu__top">
+    <img src="img/logo-h.png" alt="Mantha Architects" width="720" height="143">
+    <button class="nav__menu menu__close" type="button"><span class="burger x" aria-hidden="true"></span>Close</button>
+  </div>
+  <nav class="menu__list" aria-label="Sections">
+    <a href="#about"><b>01</b>About</a>
+    <a href="#services"><b>02</b>Services</a>
+    <a href="#tapovana"><b>03</b>Landmark project</a>
+    <a href="#work"><b>04</b>Selected work</a>
+    <a href="#process"><b>05</b>How we work</a>
+    <a href="#founder"><b>06</b>Founder</a>
+    <a href="#enquire"><b>07</b>Enquire</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--gold" href="#enquire">Start a project <span aria-hidden="true">→</span></a>
+    <p><a href="tel:+919980879103">99808 79103</a> · <a href="https://wa.me/919980879103" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:manthaarchitects@gmail.com">Email</a></p>
+  </div>
+</dialog>
 
 <main id="main">
 
@@ -259,6 +281,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>

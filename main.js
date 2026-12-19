@@ -139,3 +139,9 @@ form.addEventListener('submit', async e => {
     status.innerHTML = 'Could not send right now. Please call <a href="tel:+919980879103">99808 79103</a> or <a href="https://wa.me/919980879103">WhatsApp us</a>.';
   } finally { btn.disabled = false; }
 });
+
+/* section menu: native <dialog> gives focus trapping and Esc-to-close */
+const menu = document.getElementById('menu');
+document.querySelector('.nav .nav__menu').addEventListener('click', () => menu.showModal());
+menu.querySelector('.menu__close').addEventListener('click', () => menu.close());
+menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => menu.close()));

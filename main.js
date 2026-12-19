@@ -10,8 +10,8 @@ document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
 /* hero: the drawing becomes the building, on a 3D-tilting card */
 const card = document.getElementById('heroCard');
-const LENS = 120; // lens radius in px
-let px = null, py = null, tiltX = 0, tiltY = 0, s = 0, visible = false, running = false;
+const LENS = 165; // lens radius in px
+let px = null, py = null, tiltX = 0, tiltY = 0, s = 0, p = .3, visible = false, running = false;
 if (canHover) {
   card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
@@ -31,18 +31,21 @@ function heroFrame() {
     card.style.setProperty('--y', py * 100 + '%');
   }
   const sc = Math.min(Math.max(-card.getBoundingClientRect().top / innerHeight, 0), 1);
+  if (!canHover) {
+    // phones: starts a third built, fully built after ~300px of scroll
+    p += (Math.min(.3 + scrollY / 420, 1) - p) * .12;
+    card.style.setProperty('--p', p.toFixed(3));
+  }
   card.style.setProperty('--s', s.toFixed(1) + 'px');
   card.style.setProperty('--rx', tiltX + sc * 14 + 'deg');
   card.style.setProperty('--ry', tiltY + 'deg');
   requestAnimationFrame(heroFrame);
 }
-// phones: one left-to-right wipe from drawing to building when the card comes into view
 new IntersectionObserver(([e]) => {
   visible = e.isIntersecting;
-  if (!canHover && visible) setTimeout(() => card.classList.add('wipe'), reduce ? 0 : 500);
   if (visible && !reduce && !running) { running = true; requestAnimationFrame(heroFrame); }
 }).observe(card);
-if (reduce && canHover) card.style.setProperty('--s', '200%');
+if (reduce) { card.style.setProperty('--s', '200%'); card.style.setProperty('--p', '1'); }
 
 /* work cards: halftone print that develops into the photo on hover */
 function halftone(img) {

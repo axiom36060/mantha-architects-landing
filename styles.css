@@ -75,17 +75,25 @@ h1, h2, h3, .eyebrow, .caption, .lede { text-wrap: balance; }
           mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--s) * .7), transparent var(--s));
 }
 /* phones: no lens. The drawing turns into the building once, with a left-to-right wipe */
+.hero__scan, .hero__label, .cap-touch { display: none; }
+/* phones: no lens. The page scroll turns the drawing into the building, with a gold scan line at the edge */
 @media (hover: none) {
-  .hero__card { cursor: default; }
+  .hero__card { cursor: default; --p: .3; }
+  .hero__stage { animation: float 6s ease-in-out infinite; }
   .hero__render {
     -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
     -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
-    -webkit-mask-position: 100% 0; mask-position: 100% 0;
-    transition: -webkit-mask-position 2.6s var(--ease), mask-position 2.6s var(--ease);
+    -webkit-mask-position: calc((1 - var(--p)) * 100%) 0; mask-position: calc((1 - var(--p)) * 100%) 0;
   }
-  .hero__card.wipe .hero__render { -webkit-mask-position: 0 0; mask-position: 0 0; }
-  .hero__ring, .caption { display: none; }
+  /* the mask's soft edge sits at -25% + 150% * p of the card width */
+  .hero__scan { display: block; position: absolute; top: 0; bottom: 0; left: calc(-25% + var(--p) * 150%); width: 2px; background: var(--gold); box-shadow: 0 0 18px 4px rgba(212,162,76,.55); opacity: calc(1.6 - var(--p) * 1.6); pointer-events: none; }
+  .hero__label { display: block; position: absolute; top: 14px; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.88); box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
+  .hero__label--a { left: 14px; opacity: calc(1 - var(--p)); }
+  .hero__label--b { right: 14px; color: #8a6420; opacity: var(--p); }
+  .hero__ring, .cap-desk { display: none; }
+  .cap-touch { display: inline; }
 }
+@keyframes float { 50% { transform: translateY(-8px); } }
 .hero__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * 2); aspect-ratio: 1; border: 1px dashed rgba(212,162,76,.8); border-radius: 50%; transform: translate(-50%, -50%) translateZ(40px); pointer-events: none; }
 
 /* about */
@@ -251,4 +259,5 @@ blockquote { margin: 40px 0 0; padding-left: 24px; border-left: 2px solid var(--
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
+  .hero__stage { animation: none; }
 }

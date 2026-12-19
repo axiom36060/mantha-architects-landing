@@ -10,31 +10,39 @@ document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
 /* hero: the drawing becomes the building, on a 3D-tilting card */
 const card = document.getElementById('heroCard');
-if (!canHover) document.querySelector('.caption').lastChild.textContent = ' Touch the drawing — it becomes the building.';
-let px = null, py = null, tiltX = 0, tiltY = 0, s = 0;
-card.addEventListener('pointermove', e => {
-  const r = card.getBoundingClientRect();
-  px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
-  tiltY = (px - .5) * 10; tiltX = (.5 - py) * 8;
-});
-card.addEventListener('pointerleave', () => { px = py = null; tiltX = tiltY = 0; });
+const LENS = 120; // lens radius in px
+let px = null, py = null, tiltX = 0, tiltY = 0, s = 0, visible = false, running = false;
+if (canHover) {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
+    tiltY = (px - .5) * 10; tiltX = (.5 - py) * 8;
+  });
+  card.addEventListener('pointerleave', () => { px = py = null; tiltX = tiltY = 0; });
+}
 
-function heroFrame(t) {
+// desktop: the lens only follows the real cursor and shrinks away when it leaves; the card tilts back on scroll
+function heroFrame() {
+  if (!visible) { running = false; return; }
   const inside = px !== null;
-  // idle: the lens wanders by itself so phones and first-time visitors see the effect
-  const x = inside ? px : .5 + .28 * Math.sin(t / 1700);
-  const y = inside ? py : .5 + .2 * Math.sin(t / 1100);
-  s += ((inside ? 210 : 150) - s) * .08;
+  s += ((inside ? LENS : 0) - s) * .15;
+  if (inside) {
+    card.style.setProperty('--x', px * 100 + '%');
+    card.style.setProperty('--y', py * 100 + '%');
+  }
   const sc = Math.min(Math.max(-card.getBoundingClientRect().top / innerHeight, 0), 1);
-  card.style.setProperty('--x', x * 100 + '%');
-  card.style.setProperty('--y', y * 100 + '%');
-  card.style.setProperty('--s', s + 'px');
+  card.style.setProperty('--s', s.toFixed(1) + 'px');
   card.style.setProperty('--rx', tiltX + sc * 14 + 'deg');
   card.style.setProperty('--ry', tiltY + 'deg');
   requestAnimationFrame(heroFrame);
 }
-if (reduce) card.style.setProperty('--s', '200%');
-else requestAnimationFrame(heroFrame);
+// phones: one left-to-right wipe from drawing to building when the card comes into view
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (!canHover && visible) setTimeout(() => card.classList.add('wipe'), reduce ? 0 : 500);
+  if (visible && !reduce && !running) { running = true; requestAnimationFrame(heroFrame); }
+}).observe(card);
+if (reduce && canHover) card.style.setProperty('--s', '200%');
 
 /* work cards: halftone print that develops into the photo on hover */
 function halftone(img) {

@@ -56,6 +56,10 @@ h1, h2, h3, .eyebrow, .caption, .lede { text-wrap: balance; }
 
 /* hero */
 .hero { text-align: center; padding: 140px 24px 90px; }
+.hero__tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 14px; }
+.hero__tags span { white-space: nowrap; }
+.hero__tags i { font-style: normal; color: var(--gold); margin: 0 14px; }
+.hero__tags i.mid { margin: 0; }
 .hero .lede { max-width: 560px; margin: 26px auto 0; color: var(--ink-2); font-size: 17px; }
 .hero__stage { perspective: 1400px; margin: 56px auto 0; width: min(760px, 100%); }
 .hero__card {
@@ -67,10 +71,22 @@ h1, h2, h3, .eyebrow, .caption, .lede { text-wrap: balance; }
 }
 .hero__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__render {
-  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--s) * .55), transparent var(--s));
-          mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--s) * .55), transparent var(--s));
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--s) * .7), transparent var(--s));
+          mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--s) * .7), transparent var(--s));
 }
-.hero__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * 1.6); aspect-ratio: 1; border: 1px dashed rgba(212,162,76,.8); border-radius: 50%; transform: translate(-50%, -50%) translateZ(40px); pointer-events: none; }
+/* phones: no lens. The drawing turns into the building once, with a left-to-right wipe */
+@media (hover: none) {
+  .hero__card { cursor: default; }
+  .hero__render {
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+    transition: -webkit-mask-position 2.6s var(--ease), mask-position 2.6s var(--ease);
+  }
+  .hero__card.wipe .hero__render { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  .hero__ring, .caption { display: none; }
+}
+.hero__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * 2); aspect-ratio: 1; border: 1px dashed rgba(212,162,76,.8); border-radius: 50%; transform: translate(-50%, -50%) translateZ(40px); pointer-events: none; }
 
 /* about */
 .about { padding: 40px 0 100px; }
@@ -193,7 +209,9 @@ blockquote { margin: 40px 0 0; padding-left: 24px; border-left: 2px solid var(--
   .hero .lede { font-size: 16px; }
   .hero__stage { margin-top: 36px; }
   .hero__card { border-radius: 20px; }
-  .caption { letter-spacing: .12em; }
+  .hero__tags { flex-direction: column; align-items: center; gap: 8px; letter-spacing: .16em; }
+  .hero__tags i.mid { display: none; }
+  .hero__tags i { margin: 0 10px; }
   .display.sm { font-size: 2.3rem; }
 
   .about { padding: 0 0 72px; }
